@@ -27,8 +27,12 @@ export function Listing({
         </div>
       ) : (
         <div className="empty-state">
-          <h3>还没有找到这条线索。</h3>
-          <p>试试其他关键词，或回到首页继续探索。</p>
+          <h3>{isGeometric ? "没有找到相关文章" : "还没有找到这条线索。"}</h3>
+          <p>
+            {isGeometric
+              ? "试试更换关键词，或返回首页查看全部内容。"
+              : "试试其他关键词，或回到首页继续探索。"}
+          </p>
           <Link className="text-link" href="/">
             返回首页 ↗
           </Link>

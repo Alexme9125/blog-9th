@@ -1,11 +1,13 @@
+import styles from "./GeometricMembersArt.module.css";
+
 export function GeometricMembersArt() {
   return (
     <svg
+      className={styles.art}
       viewBox="0 0 320 220"
       fill="none"
       aria-hidden="true"
       focusable="false"
-      style={{ width: "100%", height: "auto", display: "block" }}
     >
       <defs>
         <pattern
@@ -26,7 +28,7 @@ export function GeometricMembersArt() {
         opacity="0.14"
       />
 
-      {/* Stepped halftone L-block (PV 01:03 / 02:18) */}
+      {/* Stepped halftone L-block */}
       <path
         d="M28 118h66v28h46v38H28Z"
         fill="url(#membersHalftone)"
@@ -41,7 +43,7 @@ export function GeometricMembersArt() {
         fill="#1644B8"
       />
 
-      {/* Concentric compass circle */}
+      {/* Concentric compass circles */}
       <circle
         cx="196"
         cy="112"
@@ -51,18 +53,27 @@ export function GeometricMembersArt() {
         opacity="0.34"
       />
       <circle
+        className={styles.ochreRing}
         cx="196"
         cy="112"
         r="52"
         stroke="#BA8C4F"
-        strokeWidth="0.9"
+        strokeWidth="0.95"
         strokeDasharray="4 5"
-        opacity="0.8"
+        opacity="0.82"
+      />
+      <path
+        className={styles.cobaltArc}
+        d="M140.6 80 A 64 64 0 0 0 140.6 144"
+        stroke="#1644B8"
+        strokeWidth="4.5"
+        opacity="0.62"
       />
 
       {/* Bold Vermilion quarter-arc + white crosshair */}
       <path
-        d="M242 54 A 84 84 0 0 1 236 178"
+        className={styles.sectorArc}
+        d="M246.5 47.4 A 82 82 0 0 1 246.5 176.6"
         stroke="#D62B22"
         strokeWidth="16"
       />
@@ -75,6 +86,20 @@ export function GeometricMembersArt() {
         d="M196 98 L199 109 L210 112 L199 115 L196 126 L193 115 L182 112 L193 109 Z"
         fill="#111318"
       />
+
+      {/* Crisp 0 / - telemetry ticks */}
+      <g fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fill="#111318">
+        <text x="20" y="21" className={styles.tickA}>0</text>
+        <text x="29" y="21" className={styles.tickB}>-</text>
+        <text x="38" y="21" className={styles.tickC} fill="#1644B8">0</text>
+        <text x="47" y="21" className={styles.tickD}>-</text>
+        <text x="56" y="21" className={styles.tickA}>0</text>
+        <text x="254" y="208" className={styles.tickC}>-</text>
+        <text x="263" y="208" className={styles.tickA}>0</text>
+        <text x="272" y="208" className={styles.tickD} fill="#D62B22">0</text>
+        <text x="281" y="208" className={styles.tickB}>-</text>
+        <text x="290" y="208" className={styles.tickC}>0</text>
+      </g>
 
       {/* Coordinate pins a / b */}
       <circle cx="156" cy="46" r="7" fill="#111318" />

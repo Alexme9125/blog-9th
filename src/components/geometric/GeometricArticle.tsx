@@ -37,7 +37,7 @@ export function GeometricArticle({
     <>
       {preview && (
         <div className={styles.previewBanner}>
-          DRAFT PREVIEW // 草稿预览 · 此版本尚未公开发布
+          草稿预览（尚未公开发布）
         </div>
       )}
 
@@ -53,12 +53,29 @@ export function GeometricArticle({
             focusable="false"
           >
             <circle cx="290" cy="176" r="146" stroke="#F2F4F7" strokeWidth="0.85" opacity="0.24" />
-            <circle cx="290" cy="176" r="108" stroke="#BA8C4F" strokeWidth="0.9" strokeDasharray="5 6" opacity="0.58" />
+            <circle
+              className={styles.ochreRing}
+              cx="290"
+              cy="176"
+              r="108"
+              stroke="#BA8C4F"
+              strokeWidth="0.95"
+              strokeDasharray="5 6"
+              opacity="0.62"
+            />
             <path
-              d="M366 64 A 146 146 0 0 1 364 290"
+              className={styles.cobaltArc}
+              d="M179.1 112 A 128 128 0 0 0 179.1 240"
+              stroke="#1644B8"
+              strokeWidth="4.5"
+              opacity="0.6"
+            />
+            <path
+              className={styles.vermilionArc}
+              d="M379.9 61 A 146 146 0 0 1 379.9 291"
               stroke="#D62B22"
               strokeWidth="16"
-              opacity="0.72"
+              opacity="0.76"
             />
             <line x1="60" y1="308" x2="410" y2="54" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.45" />
             <path
@@ -66,6 +83,19 @@ export function GeometricArticle({
               fill="#FFFFFF"
               opacity="0.82"
             />
+            <g
+              className={styles.mastheadTicks}
+              fontFamily="IBM Plex Mono, monospace"
+              fontSize="10"
+              fill="#F2F4F7"
+            >
+              <text x="150" y="54" className={styles.tickA}>0</text>
+              <text x="160" y="54" className={styles.tickB}>-</text>
+              <text x="170" y="54" className={styles.tickC}>0</text>
+              <text x="180" y="54" className={styles.tickA}>0</text>
+              <text x="190" y="54" className={styles.tickD}>-</text>
+              <text x="200" y="54" className={styles.tickB}>0</text>
+            </g>
           </svg>
 
           <div className={`container ${styles.mastheadInner}`}>
@@ -93,17 +123,17 @@ export function GeometricArticle({
 
             <div className={styles.metaLedger}>
               <div>
-                <span className={styles.metaKey}>AUTHOR</span>
+                <span className={styles.metaKey}>作者</span>
                 <strong>{post.author.name}</strong>
               </div>
               <div>
-                <span className={styles.metaKey}>PUBLISHED</span>
+                <span className={styles.metaKey}>发布日期</span>
                 <time dateTime={post.publishedAt}>
                   {dateLabel(post.publishedAt)}
                 </time>
               </div>
               <div>
-                <span className={styles.metaKey}>READING TIME</span>
+                <span className={styles.metaKey}>阅读时长</span>
                 <span>约 {post.readingMinutes} 分钟</span>
               </div>
             </div>
@@ -133,7 +163,7 @@ export function GeometricArticle({
 
               {headings.length > 0 && (
                 <details className={styles.mobileToc}>
-                  <summary>本文目录 // CONTENTS</summary>
+                  <summary>本文目录</summary>
                   {toc}
                 </details>
               )}
@@ -148,7 +178,7 @@ export function GeometricArticle({
 
               {post.tags.length > 0 && (
                 <div className={styles.tags}>
-                  <span className={styles.tagsLabel}>TAGS //</span>
+                  <span className={styles.tagsLabel}>标签</span>
                   {post.tags.map((t) => (
                     <Link key={t.id} href={`/tag/${t.slug}`}>
                       # {t.name}
@@ -161,7 +191,7 @@ export function GeometricArticle({
             {headings.length > 0 && (
               <aside className={styles.toc}>
                 <div className={styles.tocHead}>
-                  <span>IN THIS ARTICLE</span>
+                  <span>目录</span>
                   <i aria-hidden="true" />
                 </div>
                 {toc}
@@ -172,10 +202,7 @@ export function GeometricArticle({
           {related.length > 0 && (
             <section className={styles.related}>
               <div className={styles.relatedHeader}>
-                <div>
-                  <span className={styles.relatedTag}>NEXT READING // 延伸阅读</span>
-                  <h2>沿着好奇，继续阅读。</h2>
-                </div>
+                <h2>相关文章</h2>
                 <Link href="/search" className="text-link">
                   全部文章
                   <ArrowUpRight size={15} />

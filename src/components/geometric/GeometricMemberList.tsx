@@ -24,12 +24,14 @@ export function GeometricMemberList({ members }: { members: Member[] }) {
               focusable="false"
             >
               <path
+                className={styles.cornerRim}
                 d="M96 10 A 86 86 0 0 0 10 96"
                 stroke="currentColor"
                 strokeWidth="1"
                 opacity="0.28"
               />
               <path
+                className={styles.cornerSector}
                 d="M96 34 A 62 62 0 0 0 34 96"
                 stroke="currentColor"
                 strokeWidth="8"
@@ -38,7 +40,7 @@ export function GeometricMemberList({ members }: { members: Member[] }) {
             </svg>
 
             <div className={styles.topMeta}>
-              <span className={styles.dossierId}>FILE // {dossierNo}</span>
+              <span className={styles.dossierId}>{dossierNo}</span>
               <span className={styles.cross} aria-hidden="true">
                 +
               </span>

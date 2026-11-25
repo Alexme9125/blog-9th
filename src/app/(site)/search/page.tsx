@@ -20,9 +20,9 @@ export default async function SearchPage({
         <GeometricMarginArt />
         <div className={`container ${geoPages.inner}`}>
           <GeometricPageHeader
-            eyebrow="EXPLORE // THE JOURNAL"
-            title="寻找一条新的线索。"
-            description="从一个词开始，连接我们的观察与思考。"
+            eyebrow="文章检索"
+            title="文章与搜索"
+            description="按标题、正文或关键词检索社团文章。"
           >
             <form action="/search" className={geoPages.searchForm}>
               <input
@@ -40,7 +40,7 @@ export default async function SearchPage({
           </GeometricPageHeader>
           <div className={geoPages.countBar}>
             <span>{q ? `“${q}” 的搜索结果` : "全部文章"}</span>
-            <span>{`[[ ${String(result.total).padStart(2, "0")} 篇记录 <`}</span>
+            <span>{`共 ${String(result.total).padStart(2, "0")} 篇`}</span>
           </div>
           <Listing result={result} baseUrl={"/search?q=" + encodeURIComponent(q)} />
         </div>

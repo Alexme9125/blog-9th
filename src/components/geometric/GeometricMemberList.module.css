@@ -16,8 +16,8 @@
   padding: 20px 24px 24px;
   overflow: hidden;
   transition:
-    border-color 0.18s ease,
-    transform 0.18s ease;
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cobalt {
@@ -46,6 +46,31 @@
   height: 92px;
   color: var(--m-accent);
   pointer-events: none;
+  transform-origin: 100% 100%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cornerRim,
+.cornerSector {
+  transform-box: view-box;
+  transform-origin: 96px 96px;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.card:hover .cornerArc {
+  transform: scale(1.08);
+}
+
+.card:hover .cornerRim {
+  transform: rotate(-7deg);
+  opacity: 0.48;
+}
+
+.card:hover .cornerSector {
+  transform: rotate(9deg);
+  opacity: 0.28;
 }
 
 .topMeta {
@@ -66,6 +91,11 @@
 .cross {
   font: 500 15px/1 var(--geo-mono);
   color: var(--m-accent);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cross {
+  transform: rotate(90deg);
 }
 
 .identity {
@@ -87,6 +117,14 @@
   border: 1px solid var(--m-accent);
   opacity: 0.38;
   pointer-events: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.card:hover .portraitWrap::after {
+  transform: translate(3px, 3px);
+  opacity: 0.85;
 }
 
 .portrait {
@@ -101,12 +139,25 @@
   font: 500 28px/1 var(--geo-serif);
   color: var(--geo-ink);
   overflow: hidden;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+.card:hover .portrait {
+  transform: translate(-1.5px, -1.5px);
+  border-color: var(--m-accent);
 }
 
 .portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .portrait img {
+  transform: scale(1.05);
 }
 
 .nameBlock {
@@ -178,8 +229,42 @@
   transition: border-color 0.16s ease;
 }
 
+.links a svg {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .links a:hover {
   border-bottom-color: var(--geo-cobalt);
+}
+
+.links a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cornerArc,
+  .cornerRim,
+  .cornerSector,
+  .cross,
+  .portraitWrap::after,
+  .portrait,
+  .portrait img,
+  .links a svg {
+    transition: none !important;
+  }
+
+  .card:hover,
+  .card:hover .cornerArc,
+  .card:hover .cornerRim,
+  .card:hover .cornerSector,
+  .card:hover .cross,
+  .card:hover .portraitWrap::after,
+  .card:hover .portrait,
+  .card:hover .portrait img,
+  .links a:hover svg {
+    transform: none !important;
+  }
 }
 
 @media (max-width: 1050px) {

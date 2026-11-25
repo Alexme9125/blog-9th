@@ -21,12 +21,23 @@
 
 .inner :global(form[class*="form"]),
 .inner :global(section[class*="form"]) {
+  position: relative;
   border: 1px solid var(--geo-hairline);
   border-top: 3px solid var(--geo-void);
   border-radius: 0;
   background: var(--geo-surface);
   box-shadow: none;
   padding: 38px 36px;
+  animation: communitySheetEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-top-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inner :global(form[class*="form"]:focus-within),
+.inner :global(section[class*="form"]:focus-within) {
+  border-color: var(--geo-ink);
+  border-top-color: var(--geo-cobalt);
 }
 
 .inner :global(form[class*="form"])::after,
@@ -38,19 +49,93 @@
   font: 500 15px/1 var(--geo-mono);
   color: var(--geo-vermilion);
   pointer-events: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.18s ease;
+}
+
+.inner :global(form[class*="form"]:focus-within)::after,
+.inner :global(section[class*="form"]:focus-within)::after {
+  color: var(--geo-cobalt);
+  transform: rotate(90deg);
 }
 
 .inner :global(article[class*="reading"]) {
+  position: relative;
   background: var(--geo-surface);
   border: 1px solid var(--geo-hairline);
   border-top: 3px solid var(--geo-cobalt);
   padding: 40px 46px 36px;
   max-width: 820px;
+  animation: communitySheetEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.inner :global(aside[class*="aside"]) {
+  animation: communitySheetEnter 0.32s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.inner :global(aside[class*="aside"] a),
+.inner :global(nav[class*="pageLinks"] a),
+.inner :global(section[class*="form"] a:not(.button)) {
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.inner :global(aside[class*="aside"] a:hover),
+.inner :global(nav[class*="pageLinks"] a:hover),
+.inner :global(section[class*="form"] a:not(.button):hover) {
+  color: var(--geo-cobalt);
+}
+
+.inner :global(nav[class*="pageLinks"] a svg),
+.inner :global(section[class*="form"] a svg) {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inner :global(nav[class*="pageLinks"] a:hover svg),
+.inner :global(section[class*="form"] a:hover svg) {
+  transform: translate(2px, -2px);
 }
 
 .inner :global(.prose > h2:first-child),
 .inner :global(.prose > h3:first-child) {
   margin-top: 0;
+}
+
+@keyframes communitySheetEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner :global(form[class*="form"]),
+  .inner :global(section[class*="form"]),
+  .inner :global(article[class*="reading"]),
+  .inner :global(aside[class*="aside"]) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .inner :global(form[class*="form"])::after,
+  .inner :global(section[class*="form"])::after,
+  .inner :global(nav[class*="pageLinks"] a svg),
+  .inner :global(section[class*="form"] a svg) {
+    transition: none !important;
+  }
+
+  .inner :global(form[class*="form"]:focus-within)::after,
+  .inner :global(section[class*="form"]:focus-within)::after,
+  .inner :global(nav[class*="pageLinks"] a:hover svg),
+  .inner :global(section[class*="form"] a:hover svg) {
+    transform: none !important;
+  }
 }
 
 @media (max-width: 700px) {
