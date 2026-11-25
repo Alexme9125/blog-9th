@@ -32,7 +32,7 @@ export function GeometricHome({
         <GeometricMarginArt />
 
         <div className={`container ${styles.journalInner}`}>
-          {/* Five-line musical-staff hairline section header (inspired by PV 04:29) */}
+          {/* Five-line hairline section header */}
           <div className={styles.staffHeader}>
             <div className={styles.staffLines} aria-hidden="true">
               <span />
@@ -44,12 +44,10 @@ export function GeometricHome({
 
             <div className={styles.headingLeft}>
               <div className={styles.sectionPlate}>
-                <span className={styles.plateAccent}>JOURNAL</span>
-                <span className={styles.plateSolid}>{"// 社团刊物"}</span>
+                <span className={styles.plateAccent}>02</span>
+                <span className={styles.plateSolid}>社团刊物</span>
               </div>
-              <h2>
-                此刻，我们在想什么<span>。</span>
-              </h2>
+              <h2>最新文章</h2>
             </div>
 
             <Link className={styles.allPostsLink} href="/search">
@@ -79,9 +77,7 @@ export function GeometricHome({
               ))}
             </nav>
             <span className={styles.count}>
-              {"[[ "}
-              {String(result.total).padStart(2, "0")} 篇记录
-              {" <"}
+              共 {String(result.total).padStart(2, "0")} 篇
             </span>
           </div>
 
@@ -93,8 +89,8 @@ export function GeometricHome({
             </div>
           ) : (
             <div className="empty-state">
-              <h3>新的记录，正在酝酿。</h3>
-              <p>这里还没有已发布的文章，稍后再来看看。</p>
+              <h3>暂无文章</h3>
+              <p>当前分类下还没有已发布内容。</p>
             </div>
           )}
 
@@ -111,13 +107,6 @@ export function GeometricHome({
               ))}
             </nav>
           )}
-
-          <div className={styles.journalEnd}>
-            <span>每一种好奇，都值得被认真记录。</span>
-            <span className={styles.endCode}>
-              END OF THIS PAGE // KEEP EXPLORING
-            </span>
-          </div>
         </div>
       </section>
 

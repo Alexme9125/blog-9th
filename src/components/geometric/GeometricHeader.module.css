@@ -52,12 +52,23 @@
   height: 38px;
   display: block;
   flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brandMark svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.brandSquare {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brandLink:hover .brandSquare {
+  transform: rotate(45deg) scale(1.15);
 }
 
 .brandText strong {
@@ -93,12 +104,30 @@
   letter-spacing: 0.08em;
   position: relative;
   opacity: 0.72;
-  transition: opacity 0.16s ease;
+  transition: opacity 0.18s ease;
+}
+
+.nav > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .nav > a:hover,
 .nav > a.navActive {
   opacity: 1;
+}
+
+.nav > a:hover::after,
+.nav > a.navActive::after {
+  transform: scaleX(1);
 }
 
 .nav > a.navActive::before {
@@ -107,16 +136,7 @@
   height: 5px;
   background: var(--geo-vermilion);
   flex-shrink: 0;
-}
-
-.nav > a.navActive::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: currentColor;
+  animation: geoNavDotIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .actions {
@@ -136,7 +156,8 @@
   padding: 0;
   transition:
     border-color 0.16s ease,
-    background-color 0.16s ease;
+    background-color 0.16s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark .iconButton:hover {
@@ -157,6 +178,9 @@
 }
 
 .editorLink {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -165,29 +189,88 @@
   padding: 9px 13px;
   border: 1px solid currentColor;
   transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease;
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.editorLink > * {
+  position: relative;
+  z-index: 1;
+}
+
+.editorLink svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark .editorLink {
   border-color: rgba(242, 244, 247, 0.34);
 }
 
-.dark .editorLink:hover {
+.dark .editorLink::before {
   background: #f2f4f7;
+}
+
+.dark .editorLink:hover {
   color: var(--geo-void);
   border-color: #f2f4f7;
 }
 
-.light .editorLink:hover {
+.light .editorLink::before {
   background: var(--geo-void);
+}
+
+.light .editorLink:hover {
   color: #ffffff;
   border-color: var(--geo-void);
 }
 
+.editorLink:hover::before {
+  transform: scaleX(1);
+}
+
+.editorLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .menuButton {
   display: none;
+}
+
+@keyframes geoNavDotIn {
+  from {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandMark,
+  .brandSquare,
+  .nav > a::after,
+  .iconButton,
+  .editorLink,
+  .editorLink::before,
+  .editorLink svg {
+    transition: none;
+  }
+
+  .nav > a.navActive::before {
+    animation: none;
+  }
 }
 
 @media (max-width: 1020px) {
@@ -263,6 +346,7 @@
     border-bottom: 0;
   }
 
+  .nav > a::after,
   .nav > a.navActive::after {
     display: none;
   }

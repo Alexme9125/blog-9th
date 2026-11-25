@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { PublicPost } from "@/lib/content/types";
 import { dateLabel } from "@/components/site/PostCard";
+import { AsciiFlicker } from "./AsciiFlicker";
 import styles from "./GeometricPostCard.module.css";
 
 const accents = ["cobalt", "vermilion", "ochre"] as const;
@@ -47,9 +48,7 @@ export function GeometricPostCard({
               sizes="(max-width: 700px) 100vw, 620px"
               priority={index < 2}
             />
-            <span className={styles.coverStamp}>
-              FIELD NOTES // {plateCode}
-            </span>
+            <span className={styles.coverStamp}>{plateCode}</span>
             <span className={styles.coverCross} aria-hidden="true">
               +
             </span>
@@ -58,9 +57,15 @@ export function GeometricPostCard({
           <div className={styles.textDiagram} aria-hidden="true">
             <span className={styles.watermarkNum}>{plateCode}</span>
             <div className={styles.diagramMeta}>
-              <span>{">>>>>"}</span>
+              <AsciiFlicker
+                rows={1}
+                cols={8}
+                variant="binary"
+                seed={index + 1}
+                className={styles.cardFlicker}
+              />
               <i />
-              <span>MONOGRAPH</span>
+              <span>{plateCode}</span>
             </div>
           </div>
         )}

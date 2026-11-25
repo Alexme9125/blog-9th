@@ -9,7 +9,7 @@
 .journalInner {
   position: relative;
   z-index: 1;
-  padding: 72px 0 64px;
+  padding: 72px 0 68px;
 }
 
 /* Five-line musical-staff architectural header */
@@ -73,10 +73,6 @@
   letter-spacing: 0.015em;
 }
 
-.headingLeft h2 span {
-  color: var(--geo-vermilion);
-}
-
 .allPostsLink {
   position: relative;
   z-index: 1;
@@ -90,14 +86,41 @@
   letter-spacing: 0.06em;
   color: var(--geo-ink);
   white-space: nowrap;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.allPostsLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-void);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.allPostsLink > * {
+  position: relative;
+  z-index: 1;
+}
+
+.allPostsLink svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .allPostsLink:hover {
-  background: var(--geo-void);
   color: #ffffff;
+}
+
+.allPostsLink:hover::before {
+  transform: scaleX(1);
+}
+
+.allPostsLink:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .filterBar {
@@ -119,6 +142,7 @@
 }
 
 .filterBar nav > a {
+  position: relative;
   padding: 14px 20px;
   font: 500 13px/1 var(--geo-sans);
   letter-spacing: 0.05em;
@@ -126,8 +150,21 @@
   border-right: 1px solid var(--geo-hairline);
   white-space: nowrap;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.filterBar nav > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .filterBar nav > a:hover {
@@ -135,11 +172,20 @@
   color: var(--geo-ink);
 }
 
+.filterBar nav > a:hover::after {
+  transform: scaleX(1);
+}
+
 .filterBar nav > .filterActive,
 .filterBar nav > .filterActive:hover {
   background: var(--geo-void);
   color: #ffffff;
   border-right-color: var(--geo-void);
+}
+
+.filterBar nav > .filterActive::after {
+  background: var(--geo-vermilion);
+  transform: scaleX(1);
 }
 
 .count {
@@ -156,21 +202,12 @@
   gap: 26px;
 }
 
-.journalEnd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 48px;
-  padding-top: 22px;
-  border-top: 1px solid var(--geo-hairline);
-  font-size: 13px;
-  color: var(--geo-muted);
-}
-
-.endCode {
-  font: 400 11.5px/1 var(--geo-mono);
-  letter-spacing: 0.14em;
+@media (prefers-reduced-motion: reduce) {
+  .allPostsLink::before,
+  .allPostsLink svg,
+  .filterBar nav > a::after {
+    transition: none;
+  }
 }
 
 @media (max-width: 820px) {
@@ -182,7 +219,7 @@
 
 @media (max-width: 700px) {
   .journalInner {
-    padding: 46px 0 48px;
+    padding: 46px 0 52px;
   }
 
   .staffHeader {
@@ -201,13 +238,5 @@
 
   .filterBar nav > a {
     padding: 13px 15px;
-  }
-
-  .journalEnd {
-    justify-content: center;
-  }
-
-  .endCode {
-    display: none;
   }
 }

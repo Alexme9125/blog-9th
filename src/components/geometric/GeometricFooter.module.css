@@ -46,14 +46,20 @@
   z-index: 0;
 }
 
+.footerRingSpin {
+  transform-box: view-box;
+  transform-origin: 152px 184px;
+  animation: geoFooterSpin 52s linear infinite;
+}
+
 .top {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
   align-items: center;
   gap: 36px;
-  padding: 54px 0 46px;
+  padding: 50px 0 44px;
 }
 
 .brandCol {
@@ -61,14 +67,21 @@
 }
 
 .footerNote {
-  margin: 16px 0 0;
-  font-size: 13.5px;
+  margin: 14px 0 0;
+  font-size: 13px;
   line-height: 1.75;
   color: #36332a;
 }
 
 .statement {
   justify-self: center;
+}
+
+.statementHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .statementCode {
@@ -78,16 +91,25 @@
   background: #111318;
   color: #f7f3e7;
   padding: 5px 9px;
-  margin-bottom: 14px;
+}
+
+.footerFlicker {
+  --ascii-hot: #111318;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #3a362a;
 }
 
 .statement p {
   margin: 0;
-  font: 500 24px/1.6 var(--geo-serif);
+  font: 500 22px/1.5 var(--geo-serif);
   color: #111318;
 }
 
 .backTop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 48px;
   height: 48px;
   border: 1px solid #111318;
@@ -95,14 +117,35 @@
   color: #111318;
   display: grid;
   place-items: center;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backTop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111318;
+  transform: translateY(102%);
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.backTop svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .backTop:hover {
-  background: #111318;
   color: #f7f3e7;
+}
+
+.backTop:hover::before {
+  transform: translateY(0);
+}
+
+.backTop:hover svg {
+  transform: translateY(-2px);
 }
 
 .bottomWrap {
@@ -131,7 +174,7 @@
 
 .motto {
   font: 500 11.5px/1 var(--geo-mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: #3a362a;
 }
 
@@ -154,6 +197,27 @@
 
 .links a:hover {
   color: var(--geo-cobalt);
+}
+
+@keyframes geoFooterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerRingSpin {
+    animation: none !important;
+  }
+
+  .backTop,
+  .backTop::before,
+  .backTop svg {
+    transition: none;
+  }
 }
 
 @media (max-width: 960px) {
@@ -179,7 +243,7 @@
   }
 
   .statement p {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .backTop {

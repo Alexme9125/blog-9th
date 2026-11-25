@@ -42,7 +42,14 @@ export function GeometricBrand({
             stroke="currentColor"
             strokeWidth="1.6"
           />
-          <rect x="8.5" y="9.5" width="4.5" height="4.5" fill="var(--geo-vermilion)" />
+          <rect
+            className={styles.brandSquare}
+            x="8.5"
+            y="9.5"
+            width="4.5"
+            height="4.5"
+            fill="var(--geo-vermilion)"
+          />
         </svg>
       </span>
       <span className={styles.brandText}>
@@ -50,7 +57,7 @@ export function GeometricBrand({
           DARWIN<span className={styles.brandAccent}>.</span>
         </strong>
         <small>
-          {name === "Darwin动漫社" ? "动漫社 // 好奇心共同体" : name}
+          {name === "Darwin动漫社" ? "科学 · 人文 · ACGN" : name}
         </small>
       </span>
     </span>
