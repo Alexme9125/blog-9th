@@ -28,7 +28,7 @@
 
 .seamType span {
   font: 600 clamp(38px, 3.6vw, 54px)/0.85 var(--geo-display-serif);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.92);
   mix-blend-mode: difference;
 }
@@ -66,7 +66,25 @@
   width: 340px;
   height: auto;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+.posterRingSpin {
+  transform-box: view-box;
+  transform-origin: 198px 172px;
+  animation: geoPosterSpin 44s linear infinite;
+}
+
+.posterSectorSweep {
+  transform-box: view-box;
+  transform-origin: 198px 172px;
+  animation: geoPosterSweep 10.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.posterCounterSweep {
+  transform-box: view-box;
+  transform-origin: 198px 172px;
+  animation: geoPosterCounterSweep 12.2s -3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 .voidContent {
@@ -91,13 +109,22 @@
 }
 
 .badgeCode {
-  font: 400 12px/1 var(--geo-mono);
-  letter-spacing: 0.12em;
+  font: 500 12px/1 var(--geo-sans);
+  letter-spacing: 0.1em;
   color: var(--geo-ochre-light);
 }
 
+.voidFlicker {
+  --ascii-hot: var(--geo-ochre-light);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(242, 244, 247, 0.56);
+  padding-left: 8px;
+  border-left: 1px solid rgba(242, 244, 247, 0.2);
+}
+
 .voidContent h2 {
-  font: 500 clamp(28px, 3vw, 40px)/1.42 var(--geo-serif);
+  font: 500 clamp(28px, 3vw, 40px)/1.36 var(--geo-serif);
   margin: 0 0 20px;
   color: #f6f8fb;
 }
@@ -117,6 +144,9 @@
 }
 
 .voidPrimary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -126,17 +156,51 @@
   padding: 12px 20px;
   font: 500 13px/1 var(--geo-sans);
   letter-spacing: 0.06em;
-  transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease;
+  transition: border-color 0.2s ease;
+}
+
+.voidPrimary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-vermilion);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.voidPrimary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.voidPrimary svg,
+.voidSecondary svg,
+.ochreBtnDark svg,
+.ochreBtnOutline svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .voidPrimary:hover {
-  background: var(--geo-vermilion);
   border-color: var(--geo-vermilion);
 }
 
+.voidPrimary:hover::before {
+  transform: scaleX(1);
+}
+
+.voidPrimary:hover svg,
+.voidSecondary:hover svg,
+.ochreBtnDark:hover svg,
+.ochreBtnOutline:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .voidSecondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -146,15 +210,33 @@
   font: 500 13px/1 var(--geo-sans);
   letter-spacing: 0.06em;
   transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease;
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.voidSecondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f2f4f7;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.voidSecondary > * {
+  position: relative;
+  z-index: 1;
 }
 
 .voidSecondary:hover {
-  background: #f2f4f7;
   border-color: #f2f4f7;
   color: var(--geo-void);
+}
+
+.voidSecondary:hover::before {
+  transform: scaleX(1);
 }
 
 /* Right Ochre-Gold Field */
@@ -196,6 +278,10 @@
 }
 
 .ochreTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 28px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(14, 16, 21, 0.3);
@@ -203,8 +289,8 @@
 
 .ochreTop span {
   display: block;
-  font: 500 11px/1.2 var(--geo-mono);
-  letter-spacing: 0.16em;
+  font: 500 12px/1.2 var(--geo-sans);
+  letter-spacing: 0.1em;
   color: rgba(14, 16, 21, 0.78);
   margin-bottom: 6px;
 }
@@ -215,6 +301,14 @@
   color: #090b10;
 }
 
+.ochreFlicker {
+  --ascii-hot: #090b10;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(14, 16, 21, 0.74);
+  margin-bottom: 2px;
+}
+
 .specTable {
   margin: 0 0 32px;
   display: grid;
@@ -223,7 +317,7 @@
 
 .specTable > div {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr);
   align-items: baseline;
   gap: 14px;
   padding-bottom: 12px;
@@ -238,9 +332,9 @@
   display: inline-block;
   background: #0e1015;
   color: #f6f1e2;
-  font: 500 10.5px/1 var(--geo-mono);
+  font: 500 11px/1 var(--geo-sans);
   letter-spacing: 0.12em;
-  padding: 5px 7px;
+  padding: 5px 8px;
 }
 
 .specTable dd {
@@ -258,6 +352,9 @@
 }
 
 .ochreBtnDark {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -268,17 +365,39 @@
   font: 500 13px/1 var(--geo-sans);
   letter-spacing: 0.06em;
   transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease;
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ochreBtnDark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.ochreBtnDark > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ochreBtnDark:hover {
-  background: var(--geo-cobalt);
   border-color: var(--geo-cobalt);
   color: #ffffff;
 }
 
+.ochreBtnDark:hover::before {
+  transform: scaleX(1);
+}
+
 .ochreBtnOutline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -288,14 +407,79 @@
   padding: 12px 18px;
   font: 500 13px/1 var(--geo-sans);
   letter-spacing: 0.06em;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease;
+  transition: color 0.2s ease;
+}
+
+.ochreBtnOutline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0e1015;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.ochreBtnOutline > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ochreBtnOutline:hover {
-  background: #0e1015;
   color: #f7f3e7;
+}
+
+.ochreBtnOutline:hover::before {
+  transform: scaleX(1);
+}
+
+@keyframes geoPosterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes geoPosterSweep {
+  0%,
+  100% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes geoPosterCounterSweep {
+  0%,
+  100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterRingSpin,
+  .posterSectorSweep,
+  .posterCounterSweep {
+    animation: none !important;
+  }
+
+  .voidPrimary::before,
+  .voidSecondary::before,
+  .ochreBtnDark::before,
+  .ochreBtnOutline::before,
+  .voidPrimary svg,
+  .voidSecondary svg,
+  .ochreBtnDark svg,
+  .ochreBtnOutline svg {
+    transition: none;
+  }
 }
 
 @media (max-width: 1120px) {

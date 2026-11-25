@@ -24,9 +24,9 @@ export default async function TagPage({
         <GeometricMarginArt />
         <div className={`container ${geoPages.inner}`}>
           <GeometricPageHeader
-            eyebrow="TAG // CONNECTED IDEAS"
+            eyebrow="文章标签"
             title={`# ${tag.name}`}
-            description="有关这个话题的记录与思考。"
+            description="带有该标签的全部文章。"
           />
           <Listing result={result} baseUrl={"/tag/" + slug} />
         </div>

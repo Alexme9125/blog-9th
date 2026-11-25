@@ -16,21 +16,25 @@ export default async function MembersPage() {
     getSiteSettings(),
   ]);
   if (getSiteEdition() === "geometric") {
+    const description =
+      settings.membersIntro.trim() === "因为不同的好奇心，我们走到一起。"
+        ? "Darwin 动漫社成员介绍。"
+        : settings.membersIntro;
     return (
       <main id="main" className={geoPages.page}>
         <GeometricMarginArt />
         <div className={`container ${geoPages.inner}`}>
           <GeometricPageHeader
-            eyebrow="DARWIN // MEMBERS DOSSIER"
-            title="不同的好奇心，相同的热爱。"
-            description={settings.membersIntro}
+            eyebrow="成员名录"
+            title="主要成员"
+            description={description}
             art={<GeometricMembersArt />}
           />
           {members.length ? (
             <MemberList members={members} variant="hall" />
           ) : (
             <div className="empty-state">
-              <h3>期待在这里认识彼此。</h3>
+              <h3>暂无成员信息</h3>
               <p>成员介绍正在整理中。</p>
             </div>
           )}

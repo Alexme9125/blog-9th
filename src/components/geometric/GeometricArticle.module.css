@@ -49,6 +49,95 @@
   pointer-events: none;
 }
 
+.ochreRing {
+  transform-box: view-box;
+  transform-origin: 290px 176px;
+  animation: articleRingCounterSpin 52s linear infinite;
+}
+
+.vermilionArc {
+  transform-box: view-box;
+  transform-origin: 290px 176px;
+  animation: articleSectorSwing 9.6s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite alternate;
+}
+
+.cobaltArc {
+  transform-box: view-box;
+  transform-origin: 290px 176px;
+  animation: articleCobaltSwing 7.8s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite alternate;
+}
+
+.mastheadTicks {
+  opacity: 0.72;
+}
+
+.tickA {
+  animation: articleTickBlink 2.4s steps(1, end) infinite;
+}
+
+.tickB {
+  animation: articleTickBlink 1.9s 0.45s steps(1, end) infinite;
+}
+
+.tickC {
+  animation: articleTickBlink 2.8s 0.9s steps(1, end) infinite;
+}
+
+.tickD {
+  animation: articleTickBlink 2.1s 1.2s steps(1, end) infinite;
+}
+
+@keyframes articleRingCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes articleSectorSwing {
+  0% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes articleCobaltSwing {
+  0% {
+    transform: rotate(12deg);
+  }
+  100% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes articleTickBlink {
+  0%,
+  44% {
+    opacity: 0.85;
+  }
+  45%,
+  64% {
+    opacity: 0.16;
+  }
+  65%,
+  84% {
+    opacity: 0.65;
+  }
+  85%,
+  100% {
+    opacity: 0.24;
+  }
+}
+
 .mastheadInner {
   position: relative;
   z-index: 1;
@@ -302,14 +391,6 @@
   margin-bottom: 28px;
 }
 
-.relatedTag {
-  display: inline-block;
-  font: 500 11px/1 var(--geo-mono);
-  letter-spacing: 0.14em;
-  color: var(--geo-cobalt);
-  margin-bottom: 8px;
-}
-
 .relatedHeader h2 {
   font: 500 28px/1.4 var(--geo-serif);
   margin: 0;
@@ -320,6 +401,18 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ochreRing,
+  .vermilionArc,
+  .cobaltArc,
+  .tickA,
+  .tickB,
+  .tickC,
+  .tickD {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 1080px) {

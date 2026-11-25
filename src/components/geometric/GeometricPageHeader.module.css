@@ -80,6 +80,107 @@
   pointer-events: none;
 }
 
+.ticker {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 10.5px/1 var(--geo-mono);
+  letter-spacing: 0.08em;
+  color: var(--geo-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tickA {
+  animation: headerTickBlink 2.3s steps(1, end) infinite;
+}
+
+.tickB {
+  animation: headerTickBlink 1.8s 0.4s steps(1, end) infinite;
+}
+
+.tickC {
+  animation: headerTickBlink 2.7s 0.85s steps(1, end) infinite;
+}
+
+.tickD {
+  animation: headerTickBlink 2s 1.15s steps(1, end) infinite;
+}
+
+.tickAccent {
+  color: var(--geo-cobalt);
+  animation: headerTickBlink 1.6s 0.25s steps(1, end) infinite;
+}
+
+.ochreRing {
+  transform-box: view-box;
+  transform-origin: 116px 76px;
+  animation: headerRingSpin 46s linear infinite;
+}
+
+.cobaltArc {
+  transform-box: view-box;
+  transform-origin: 116px 76px;
+  animation: headerSectorSwing 8.2s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite alternate;
+}
+
+@keyframes headerRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes headerSectorSwing {
+  0% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes headerTickBlink {
+  0%,
+  46% {
+    opacity: 0.78;
+  }
+  47%,
+  65% {
+    opacity: 0.16;
+  }
+  66%,
+  84% {
+    opacity: 0.6;
+  }
+  85%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ochreRing,
+  .cobaltArc,
+  .tickA,
+  .tickB,
+  .tickC,
+  .tickD,
+  .tickAccent {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 960px) {
   .withArt {
     grid-template-columns: minmax(0, 1fr) 220px;
@@ -94,6 +195,11 @@
     gap: 22px;
     padding: 36px 0 30px;
     margin-bottom: 30px;
+  }
+
+  .ticker {
+    top: 12px;
+    font-size: 9.5px;
   }
 
   .defaultMotif {

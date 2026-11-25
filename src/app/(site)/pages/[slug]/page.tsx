@@ -21,7 +21,7 @@ export default async function StaticPage({
         <GeometricMarginArt />
         <div className={`container ${geoPages.inner}`}>
           <GeometricPageHeader
-            eyebrow="DARWIN // COMMUNITY"
+            eyebrow="社团页面"
             title={page.title}
             description={page.description || undefined}
           />

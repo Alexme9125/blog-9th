@@ -1,17 +1,26 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getPublicSpecialPage } from "@/lib/special-pages/store";
+import { getSiteEdition } from "@/lib/site-edition";
 import type { SpecialPageKey } from "@/lib/special-pages/types";
 import { CommunityLayout } from "./CommunityLayout";
 import { RichText } from "./RichText";
 import styles from "./Community.module.css";
 export async function SpecialPage({ pageKey }: { pageKey: SpecialPageKey }) {
   const page = await getPublicSpecialPage(pageKey);
+  const isGeometric = getSiteEdition() === "geometric";
+  const eyebrow = isGeometric
+    ? pageKey === "about"
+      ? "关于社团"
+      : "隐私政策"
+    : pageKey === "about"
+      ? "DARWIN / ABOUT US"
+      : "DARWIN / PRIVACY";
   return (
     <CommunityLayout
       title={page.title}
       intro={page.intro}
-      eyebrow={pageKey === "about" ? "DARWIN / ABOUT US" : "DARWIN / PRIVACY"}
+      eyebrow={eyebrow}
     >
       <article className={styles.reading}>
         {page.publishedAt && (

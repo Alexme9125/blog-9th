@@ -27,9 +27,9 @@ export default async function CategoryPage({
         <GeometricMarginArt />
         <div className={`container ${geoPages.inner}`}>
           <GeometricPageHeader
-            eyebrow="CATEGORY // FIELD OF CURIOSITY"
+            eyebrow="文章分类"
             title={category.name}
-            description={category.description || "沿着共同的好奇心，继续探索。"}
+            description={category.description || "该分类下的全部已发布文章。"}
           />
           <Listing result={result} baseUrl={"/category/" + slug} />
         </div>
