@@ -2,6 +2,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { GeometricHeader } from "@/components/geometric/GeometricHeader";
 import { GeometricFooter } from "@/components/geometric/GeometricFooter";
+import { GeometricTransitionProvider } from "@/components/geometric/GeometricTransition";
 import "@/components/geometric/geometric-scope.css";
 import { getSiteSettings } from "@/lib/content/public";
 import { getEffectivePublicUrl } from "@/lib/site-access/store";
@@ -19,19 +20,22 @@ export default async function SiteLayout({
   const settings = await getSiteSettings();
   const edition = getSiteEdition();
   const isGeometric = edition === "geometric";
+  if (isGeometric) {
+    return (
+      <div id="top" data-site-edition={edition}>
+        <GeometricTransitionProvider>
+          <GeometricHeader settings={settings} />
+          {children}
+          <GeometricFooter settings={settings} />
+        </GeometricTransitionProvider>
+      </div>
+    );
+  }
   return (
     <div id="top" data-site-edition={edition}>
-      {isGeometric ? (
-        <GeometricHeader settings={settings} />
-      ) : (
-        <Header settings={settings} />
-      )}
+      <Header settings={settings} />
       {children}
-      {isGeometric ? (
-        <GeometricFooter settings={settings} />
-      ) : (
-        <Footer settings={settings} />
-      )}
+      <Footer settings={settings} />
     </div>
   );
 }
