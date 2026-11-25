@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { PostCard } from "./PostCard";
+import { GeometricPostCard } from "@/components/geometric/GeometricPostCard";
+import { getSiteEdition } from "@/lib/site-edition";
 import type { PostResult } from "@/lib/content/types";
 import styles from "./Site.module.css";
+import geoPages from "@/components/geometric/GeometricPages.module.css";
 export function Listing({
   result,
   baseUrl,
@@ -9,13 +12,18 @@ export function Listing({
   result: PostResult;
   baseUrl: string;
 }) {
+  const isGeometric = getSiteEdition() === "geometric";
   return (
     <>
       {result.posts.length ? (
-        <div className={styles.postGrid}>
-          {result.posts.map((p, i) => (
-            <PostCard key={p.id} post={p} index={i} />
-          ))}
+        <div className={isGeometric ? geoPages.postGrid : styles.postGrid}>
+          {result.posts.map((p, i) =>
+            isGeometric ? (
+              <GeometricPostCard key={p.id} post={p} index={i} />
+            ) : (
+              <PostCard key={p.id} post={p} index={i} />
+            ),
+          )}
         </div>
       ) : (
         <div className="empty-state">

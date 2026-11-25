@@ -1,0 +1,56 @@
+.wrap {
+  position: relative;
+  overflow: clip;
+  background: var(--geo-alabaster);
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+  padding: 72px 0;
+}
+
+.art {
+  position: absolute;
+  width: min(640px, 92vw);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.plate {
+  display: inline-block;
+  background: var(--geo-void);
+  color: #f2f4f7;
+  font: 500 11.5px/1 var(--geo-mono);
+  letter-spacing: 0.14em;
+  padding: 7px 14px;
+  margin-bottom: 18px;
+}
+
+.code {
+  font: 600 clamp(88px, 12vw, 136px)/0.95 var(--geo-display-serif);
+  color: var(--geo-ink);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.content h1 {
+  font: 500 30px/1.45 var(--geo-serif);
+  color: var(--geo-ink);
+  margin: 0 0 14px;
+}
+
+.content p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--geo-muted);
+  margin: 0 0 28px;
+}

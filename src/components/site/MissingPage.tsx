@@ -1,5 +1,10 @@
 import Link from "next/link";
+import { getSiteEdition } from "@/lib/site-edition";
+import { GeometricMissingPage } from "@/components/geometric/GeometricMissingPage";
 export function MissingPage() {
+  if (getSiteEdition() === "geometric") {
+    return <GeometricMissingPage />;
+  }
   return (
     <main
       id="main"

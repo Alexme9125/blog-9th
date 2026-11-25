@@ -1,0 +1,40 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.left,
+.right {
+  position: absolute;
+}
+
+.left {
+  left: -34px;
+  top: 250px;
+  width: 240px;
+  height: auto;
+}
+
+.right {
+  right: -28px;
+  top: 310px;
+  width: 270px;
+  height: auto;
+}
+
+@media (max-width: 1380px) {
+  .left,
+  .right {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 1080px) {
+  .left,
+  .right {
+    display: none;
+  }
+}

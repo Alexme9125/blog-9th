@@ -2,11 +2,15 @@ import { notFound, redirect } from "next/navigation";
 import { getAdminDocument } from "@/lib/cms/documents";
 import { getTaxonomy } from "@/lib/cms/taxonomy";
 import { getMembers, getSiteSettings } from "@/lib/content/public";
+import { getSiteEdition } from "@/lib/site-edition";
 import { requireUser } from "@/lib/auth/session";
 import { Article } from "@/components/site/Article";
 import { PageBlocks } from "@/components/site/PageBlocks";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { GeometricHeader } from "@/components/geometric/GeometricHeader";
+import { GeometricFooter } from "@/components/geometric/GeometricFooter";
+import "@/components/geometric/geometric-scope.css";
 import styles from "@/components/site/Site.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -29,9 +33,15 @@ export default async function Preview({
     getMembers(),
   ]);
   const d = doc.draft;
+  const edition = getSiteEdition();
+  const isGeometric = edition === "geometric";
   return (
-    <div id="top">
-      <Header settings={settings} />
+    <div id="top" data-site-edition={edition}>
+      {isGeometric ? (
+        <GeometricHeader settings={settings} />
+      ) : (
+        <Header settings={settings} />
+      )}
       {doc.kind === "post" ? (
         <Article
           preview
@@ -76,7 +86,11 @@ export default async function Preview({
           </main>
         </>
       )}
-      <Footer settings={settings} />
+      {isGeometric ? (
+        <GeometricFooter settings={settings} />
+      ) : (
+        <Footer settings={settings} />
+      )}
     </div>
   );
 }

@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Controlled media must bypass the public image optimizer cache. */
 import type { Member } from "@/lib/content/types";
+import { getSiteEdition } from "@/lib/site-edition";
+import { GeometricMemberList } from "@/components/geometric/GeometricMemberList";
 import { safeUrl } from "./RichText";
 import styles from "./Site.module.css";
 import hall from "./MembersHall.module.css";
@@ -10,6 +12,9 @@ export function MemberList({
   members: Member[];
   variant?: "plain" | "hall";
 }) {
+  if (getSiteEdition() === "geometric") {
+    return <GeometricMemberList members={members} />;
+  }
   const isHall = variant === "hall";
   return (
     <div className={`${styles.membersGrid} ${isHall ? hall.gallery : ""}`}>

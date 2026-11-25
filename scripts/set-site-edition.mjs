@@ -4,11 +4,12 @@ import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import process from "node:process";
 
-export const siteEditionValues = ["classic", "anniversary-9"];
-export const usage = "Usage: pnpm site:edition <classic|anniversary-9>";
+export const siteEditionValues = ["classic", "anniversary-9", "geometric"];
+export const usage =
+  "Usage: pnpm site:edition <classic|anniversary-9|geometric>";
 
 /**
- * @typedef {"classic" | "anniversary-9"} SiteEdition
+ * @typedef {"classic" | "anniversary-9" | "geometric"} SiteEdition
  */
 
 /**
