@@ -6,20 +6,23 @@ PostgreSQL 17, and Caddy.
 
 ## Release branches
 
-| Branch | Default homepage |
+| Branch | Default edition |
 | --- | --- |
-| `main` | Classic, non-anniversary edition |
-| `9th-Anniversary` | Four-scene ninth anniversary edition |
+| `main` | Geometric abstract edition (`geometric`, full public frontend) |
+| `Legacy` | Classic, non-anniversary edition (`classic`) |
+| `9th-Anniversary` | Four-scene ninth anniversary edition (`anniversary-9`) |
 
-Both branches include the same CMS, authentication, deployment fixes and both
-visual implementations. `SITE_EDITION` explicitly overrides the branch default.
-When switching an existing deployment to another branch, update that value in
-its private `.env` too; an existing environment value takes precedence.
+`main` includes the same CMS, authentication, deployment fixes, and all three
+visual implementations (`geometric`, `classic`, `anniversary-9`). `SITE_EDITION`
+explicitly overrides the branch default. When switching an existing deployment
+to another branch, update that value in its private `.env` too; an existing
+environment value takes precedence.
 
 Clone the desired branch:
 
 ```bash
 git clone --branch main https://github.com/Alexme9125/blog-9th.git
+# Or: git clone --branch Legacy https://github.com/Alexme9125/blog-9th.git
 # Or: git clone --branch 9th-Anniversary https://github.com/Alexme9125/blog-9th.git
 ```
 
