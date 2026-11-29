@@ -1,6 +1,10 @@
 import { Search } from "lucide-react";
 import { getPublicPosts } from "@/lib/content/public";
+import { getSiteEdition } from "@/lib/site-edition";
 import { Listing } from "@/components/site/Listing";
+import { GeometricMarginArt } from "@/components/geometric/GeometricMarginArt";
+import { GeometricPageHeader } from "@/components/geometric/GeometricPageHeader";
+import geoPages from "@/components/geometric/GeometricPages.module.css";
 import styles from "@/components/site/Site.module.css";
 export const metadata = { title: "社团刊物与搜索" };
 export default async function SearchPage({
@@ -10,6 +14,39 @@ export default async function SearchPage({
 }) {
   const { q = "", page } = await searchParams;
   const result = await getPublicPosts({ q, page: Number(page) || 1 });
+  if (getSiteEdition() === "geometric") {
+    return (
+      <main id="main" className={geoPages.page}>
+        <GeometricMarginArt />
+        <div className={`container ${geoPages.inner}`}>
+          <GeometricPageHeader
+            eyebrow="文章检索"
+            title="文章与搜索"
+            description="按标题、正文或关键词检索社团文章。"
+          >
+            <form action="/search" className={geoPages.searchForm}>
+              <input
+                name="q"
+                defaultValue={q}
+                placeholder="搜索文章、话题或关键词…"
+                aria-label="搜索关键词"
+                maxLength={100}
+              />
+              <button type="submit">
+                <Search size={16} />
+                <span>搜索</span>
+              </button>
+            </form>
+          </GeometricPageHeader>
+          <div className={geoPages.countBar}>
+            <span>{q ? `“${q}” 的搜索结果` : "全部文章"}</span>
+            <span>{`共 ${String(result.total).padStart(2, "0")} 篇`}</span>
+          </div>
+          <Listing result={result} baseUrl={"/search?q=" + encodeURIComponent(q)} />
+        </div>
+      </main>
+    );
+  }
   return (
     <main id="main" className={"container " + styles.pageContent}>
       <header className={styles.pageHeader}>

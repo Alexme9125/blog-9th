@@ -20,6 +20,7 @@ export default function RootLayout({
     <html lang="zh-CN" data-scroll-behavior="smooth">
       <head>
         <link rel="stylesheet" href="/fonts/fonts.css" />
+        <link rel="stylesheet" href="/fonts/geometric/fonts.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">

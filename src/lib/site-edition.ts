@@ -1,10 +1,10 @@
 import "server-only";
 
-export const siteEditions = ["classic", "anniversary-9"] as const;
+export const siteEditions = ["classic", "anniversary-9", "geometric"] as const;
 
 export type SiteEdition = (typeof siteEditions)[number];
 
-export const defaultSiteEdition: SiteEdition = "classic";
+export const defaultSiteEdition: SiteEdition = "geometric";
 
 /**
  * Returns the supported edition for an environment value. Whitespace is
@@ -13,7 +13,11 @@ export const defaultSiteEdition: SiteEdition = "classic";
 export function parseSiteEdition(value: string | undefined): SiteEdition {
   const normalized = value?.trim();
 
-  if (normalized === "classic" || normalized === "anniversary-9") {
+  if (
+    normalized === "classic" ||
+    normalized === "anniversary-9" ||
+    normalized === "geometric"
+  ) {
     return normalized;
   }
 

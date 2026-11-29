@@ -1,0 +1,242 @@
+.journalSection {
+  position: relative;
+  isolation: isolate;
+  background: var(--geo-alabaster);
+  scroll-margin-top: 84px;
+  overflow: clip;
+}
+
+.journalInner {
+  position: relative;
+  z-index: 1;
+  padding: 72px 0 68px;
+}
+
+/* Five-line musical-staff architectural header */
+.staffHeader {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0 26px;
+  margin-bottom: 24px;
+}
+
+.staffLines {
+  position: absolute;
+  inset: 28px 0 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.staffLines span {
+  display: block;
+  height: 1px;
+  background: rgba(17, 19, 24, 0.085);
+}
+
+.headingLeft {
+  position: relative;
+  z-index: 1;
+  background: var(--geo-alabaster);
+  padding-right: 28px;
+}
+
+.sectionPlate {
+  display: inline-flex;
+  align-items: stretch;
+  margin-bottom: 14px;
+  font: 500 11.5px/1 var(--geo-mono);
+  letter-spacing: 0.14em;
+}
+
+.plateAccent {
+  background: var(--geo-vermilion);
+  color: #ffffff;
+  padding: 6px 10px;
+}
+
+.plateSolid {
+  background: var(--geo-void);
+  color: #f2f4f7;
+  padding: 6px 12px;
+}
+
+.headingLeft h2 {
+  font: 500 clamp(28px, 3vw, 38px)/1.35 var(--geo-serif);
+  margin: 0;
+  color: var(--geo-ink);
+  letter-spacing: 0.015em;
+}
+
+.allPostsLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--geo-alabaster);
+  border: 1px solid var(--geo-ink);
+  padding: 10px 16px;
+  font: 500 13px/1 var(--geo-sans);
+  letter-spacing: 0.06em;
+  color: var(--geo-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.allPostsLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-void);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.allPostsLink > * {
+  position: relative;
+  z-index: 1;
+}
+
+.allPostsLink svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.allPostsLink:hover {
+  color: #ffffff;
+}
+
+.allPostsLink:hover::before {
+  transform: scaleX(1);
+}
+
+.allPostsLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--geo-hairline);
+  border-bottom: 1px solid var(--geo-ink);
+  margin-bottom: 34px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.filterBar nav {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filterBar nav > a {
+  position: relative;
+  padding: 14px 20px;
+  font: 500 13px/1 var(--geo-sans);
+  letter-spacing: 0.05em;
+  color: var(--geo-muted);
+  border-right: 1px solid var(--geo-hairline);
+  white-space: nowrap;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.filterBar nav > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filterBar nav > a:hover {
+  background: var(--geo-surface);
+  color: var(--geo-ink);
+}
+
+.filterBar nav > a:hover::after {
+  transform: scaleX(1);
+}
+
+.filterBar nav > .filterActive,
+.filterBar nav > .filterActive:hover {
+  background: var(--geo-void);
+  color: #ffffff;
+  border-right-color: var(--geo-void);
+}
+
+.filterBar nav > .filterActive::after {
+  background: var(--geo-vermilion);
+  transform: scaleX(1);
+}
+
+.count {
+  font: 500 12px/1 var(--geo-mono);
+  letter-spacing: 0.1em;
+  color: var(--geo-muted);
+  padding-right: 18px;
+  white-space: nowrap;
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allPostsLink::before,
+  .allPostsLink svg,
+  .filterBar nav > a::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .postGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .journalInner {
+    padding: 46px 0 52px;
+  }
+
+  .staffHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 0 20px;
+  }
+
+  .headingLeft {
+    padding-right: 12px;
+  }
+
+  .count {
+    display: none;
+  }
+
+  .filterBar nav > a {
+    padding: 13px 15px;
+  }
+}

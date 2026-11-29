@@ -3,11 +3,13 @@ import { ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/site/Hero";
 import { PostCard } from "@/components/site/PostCard";
 import { MarginGeometry } from "@/components/site/MarginGeometry";
+import { GeometricHome } from "@/components/geometric/GeometricHome";
 import {
   getCategories,
   getPublicPosts,
   getSiteSettings,
 } from "@/lib/content/public";
+import { getSiteEdition } from "@/lib/site-edition";
 import styles from "@/components/site/Site.module.css";
 export default async function Home({
   searchParams,
@@ -24,6 +26,16 @@ export default async function Home({
       limit: 8,
     }),
   ]);
+  if (getSiteEdition() === "geometric") {
+    return (
+      <GeometricHome
+        settings={settings}
+        categories={categories}
+        result={result}
+        activeCategory={q.category}
+      />
+    );
+  }
   return (
     <main id="main">
       <Hero

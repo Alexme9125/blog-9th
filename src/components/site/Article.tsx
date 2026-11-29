@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { PublicPost } from "@/lib/content/types";
+import { getSiteEdition } from "@/lib/site-edition";
+import { GeometricArticle } from "@/components/geometric/GeometricArticle";
 import { RichText, headingId, nodeText } from "./RichText";
 import { PostCard, dateLabel } from "./PostCard";
 import styles from "./Article.module.css";
@@ -15,6 +17,9 @@ export function Article({
   related?: PublicPost[];
   preview?: boolean;
 }) {
+  if (getSiteEdition() === "geometric") {
+    return <GeometricArticle post={post} related={related} preview={preview} />;
+  }
   const headings =
     post.body.content
       ?.filter((n) => n.type === "heading")

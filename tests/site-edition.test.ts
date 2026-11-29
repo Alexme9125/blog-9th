@@ -38,11 +38,14 @@ describe("site edition runtime setting", () => {
     expect(parseSiteEdition(undefined)).toBe(defaultSiteEdition);
     expect(parseSiteEdition(" ninth-anniversary ")).toBe(defaultSiteEdition);
     expect(parseSiteEdition(" classic ")).toBe("classic");
+    expect(parseSiteEdition(" geometric ")).toBe("geometric");
 
     delete process.env.SITE_EDITION;
     expect(getSiteEdition()).toBe(defaultSiteEdition);
     process.env.SITE_EDITION = "anniversary-9";
     expect(getSiteEdition()).toBe("anniversary-9");
+    process.env.SITE_EDITION = "geometric";
+    expect(getSiteEdition()).toBe("geometric");
   });
 });
 

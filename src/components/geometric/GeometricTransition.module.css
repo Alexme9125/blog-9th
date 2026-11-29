@@ -1,0 +1,314 @@
+/*
+ * Geometric Color-Block Wipe Transition
+ * Inspired by Arknights 6th Anniversary PV architectural shutter transitions.
+ * Pure GPU-composited transforms (scaleX + opacity) with zero layout shift.
+ */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  --wipe-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --cover-dur: 162ms;
+  --reveal-dur: 196ms;
+  --intro-dur: 270ms;
+  --stagger-1: 0ms;
+  --stagger-2: 16ms;
+  --stagger-3: 30ms;
+  --stagger-4: 40ms;
+}
+
+.quick {
+  --cover-dur: 118ms;
+  --reveal-dur: 152ms;
+  --stagger-1: 0ms;
+  --stagger-2: 11ms;
+  --stagger-3: 20ms;
+  --stagger-4: 28ms;
+}
+
+/* Four interlocking architectural color slabs with 1% vertical overlap to prevent subpixel seams */
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  will-change: transform;
+  transform: scaleX(0);
+}
+
+.bandVoid {
+  top: 0;
+  height: 39%;
+  background: var(--geo-void, #07080b);
+}
+
+.bandVoid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.bandCobalt {
+  top: 38%;
+  height: 26%;
+  background: var(--geo-cobalt, #1644b8);
+}
+
+.bandVermilion {
+  top: 63%;
+  height: 14%;
+  background: var(--geo-vermilion, #d62b22);
+}
+
+.bandOchre {
+  top: 76%;
+  height: 25%;
+  background: var(--geo-ochre, #ba8c4f);
+}
+
+/* Directional origins: odd bands travel left -> right, even bands travel right -> left */
+.phaseCover .bandVoid,
+.phaseCover .bandVermilion {
+  transform-origin: left center;
+  animation: bandCover var(--cover-dur) var(--wipe-ease) both;
+}
+
+.phaseCover .bandCobalt,
+.phaseCover .bandOchre {
+  transform-origin: right center;
+  animation: bandCover var(--cover-dur) var(--wipe-ease) both;
+}
+
+.phaseCover .bandVoid {
+  animation-delay: var(--stagger-1);
+}
+
+.phaseCover .bandCobalt {
+  animation-delay: var(--stagger-2);
+}
+
+.phaseCover .bandVermilion {
+  animation-delay: var(--stagger-3);
+}
+
+.phaseCover .bandOchre {
+  animation-delay: var(--stagger-4);
+}
+
+/* Hold: solid cover while Next.js commits the destination route */
+.phaseHold .band {
+  transform: scaleX(1);
+  animation: none;
+}
+
+/* Reveal: continue straight through in the same direction of travel */
+.phaseReveal .bandVoid,
+.phaseReveal .bandVermilion {
+  transform-origin: right center;
+  animation: bandReveal var(--reveal-dur) var(--wipe-ease) both;
+}
+
+.phaseReveal .bandCobalt,
+.phaseReveal .bandOchre {
+  transform-origin: left center;
+  animation: bandReveal var(--reveal-dur) var(--wipe-ease) both;
+}
+
+.phaseReveal .bandVoid {
+  animation-delay: var(--stagger-1);
+}
+
+.phaseReveal .bandCobalt {
+  animation-delay: var(--stagger-2);
+}
+
+.phaseReveal .bandVermilion {
+  animation-delay: var(--stagger-3);
+}
+
+.phaseReveal .bandOchre {
+  animation-delay: var(--stagger-4);
+}
+
+/* First-mount reveal-only entrance curtain */
+.phaseIntro .bandVoid,
+.phaseIntro .bandVermilion {
+  transform-origin: right center;
+  animation: bandReveal var(--intro-dur) var(--wipe-ease) both;
+}
+
+.phaseIntro .bandCobalt,
+.phaseIntro .bandOchre {
+  transform-origin: left center;
+  animation: bandReveal var(--intro-dur) var(--wipe-ease) both;
+}
+
+.phaseIntro .bandVoid {
+  animation-delay: 0ms;
+}
+
+.phaseIntro .bandCobalt {
+  animation-delay: 24ms;
+}
+
+.phaseIntro .bandVermilion {
+  animation-delay: 42ms;
+}
+
+.phaseIntro .bandOchre {
+  animation-delay: 56ms;
+}
+
+/* Razor-thin 1px white diagonal + horizontal architectural hairlines */
+.hairlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+}
+
+.phaseCover .hairlines {
+  animation: hairlineIn 150ms cubic-bezier(0.2, 0.8, 0.2, 1) 24ms both;
+}
+
+.phaseHold .hairlines {
+  opacity: 0.82;
+}
+
+.phaseReveal .hairlines {
+  animation: hairlineOut 170ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.phaseIntro .hairlines {
+  animation: hairlineOut 230ms cubic-bezier(0.2, 0.8, 0.2, 1) 20ms both;
+}
+
+/* Minimal corner 0 / - monospace scan readout (no English slogans) */
+.scanStrip {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 11px 6px 9px;
+  background: var(--geo-void, #07080b);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #f2f4f7;
+  font: 500 11.5px/1 var(--geo-mono, "IBM Plex Mono", monospace);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+.scanDot {
+  width: 5px;
+  height: 5px;
+  background: var(--geo-vermilion, #d62b22);
+  flex-shrink: 0;
+}
+
+.scanCode {
+  white-space: nowrap;
+}
+
+.phaseCover .scanStrip {
+  animation: scanIn 120ms cubic-bezier(0.2, 0.8, 0.2, 1) 20ms both;
+}
+
+.phaseHold .scanStrip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.phaseReveal .scanStrip {
+  animation: scanOut 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.phaseIntro .scanStrip {
+  animation: scanOut 210ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes bandCover {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bandReveal {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hairlineIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.82;
+  }
+}
+
+@keyframes hairlineOut {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scanIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .scanStrip {
+    left: 16px;
+    bottom: 16px;
+    font-size: 10.5px;
+    padding: 5px 9px 5px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none;
+  }
+}

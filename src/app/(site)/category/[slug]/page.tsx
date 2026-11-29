@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { getPublicPosts, getCategories } from "@/lib/content/public";
+import { getSiteEdition } from "@/lib/site-edition";
 import { Listing } from "@/components/site/Listing";
+import { GeometricMarginArt } from "@/components/geometric/GeometricMarginArt";
+import { GeometricPageHeader } from "@/components/geometric/GeometricPageHeader";
+import geoPages from "@/components/geometric/GeometricPages.module.css";
 import styles from "@/components/site/Site.module.css";
 export default async function CategoryPage({
   params,
@@ -17,6 +21,21 @@ export default async function CategoryPage({
     category: slug,
     page: Number(page) || 1,
   });
+  if (getSiteEdition() === "geometric") {
+    return (
+      <main id="main" className={geoPages.page}>
+        <GeometricMarginArt />
+        <div className={`container ${geoPages.inner}`}>
+          <GeometricPageHeader
+            eyebrow="文章分类"
+            title={category.name}
+            description={category.description || "该分类下的全部已发布文章。"}
+          />
+          <Listing result={result} baseUrl={"/category/" + slug} />
+        </div>
+      </main>
+    );
+  }
   return (
     <main id="main" className={"container " + styles.pageContent}>
       <header className={styles.pageHeader}>

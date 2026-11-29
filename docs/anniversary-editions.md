@@ -1,14 +1,15 @@
 # 九周年站点版本切换
 
-站点外观由服务端环境变量 `SITE_EDITION` 决定，可选值只有：
+站点外观由服务端环境变量 `SITE_EDITION` 决定，可选值包括：
 
-| 值              | 含义                                           |
-| --------------- | ---------------------------------------------- |
-| `anniversary-9` | 九周年版本 |
-| `classic`       | 原有经典版本                                   |
+| 值              | 含义                                             |
+| --------------- | ------------------------------------------------ |
+| `geometric`     | 几何抽象美术版（`main` 分支默认整站前台）        |
+| `anniversary-9` | 九周年版本（`9th-Anniversary` 分支默认）         |
+| `classic`       | 原有经典版本（`Legacy` 分支默认）                |
 
 值会先去掉首尾空白；变量缺失、为空或无效时回退到所在分支的默认版本：
-`main` 为 `classic`，`9th-Anniversary` 为 `anniversary-9`。已有 `.env` 中
+`main` 为 `geometric`，`Legacy` 为 `classic`，`9th-Anniversary` 为 `anniversary-9`。已有 `.env` 中
 显式设置的值优先于分支默认值，因此切换分支时也应检查部署配置。
 这个开关只决定站点的可见外观，不会修改文章、成员、
 账户、数据库或媒体文件。
@@ -18,6 +19,7 @@
 在项目根目录运行：
 
 ```bash
+pnpm site:edition geometric
 pnpm site:edition classic
 pnpm site:edition anniversary-9
 ```

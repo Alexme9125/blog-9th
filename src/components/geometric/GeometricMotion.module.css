@@ -1,0 +1,108 @@
+/* Shared kinetic motion primitives for the `geometric` edition.
+ * Strictly avoids any class name containing "orbit" (reserved for Hero).
+ */
+
+.asciiRoot {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--geo-mono);
+  font-size: 10.5px;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  pointer-events: none;
+  color: currentColor;
+}
+
+.asciiInline {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.asciiRow {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+}
+
+.asciiCell {
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+  transition: opacity 0.12s steps(2, end);
+}
+
+.asciiZero {
+  opacity: 0.92;
+}
+
+.asciiDash {
+  opacity: 0.44;
+}
+
+.asciiMark {
+  opacity: 0.72;
+}
+
+.asciiHot {
+  opacity: 1;
+  color: var(--ascii-hot, currentColor);
+}
+
+.decodeWrap {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+}
+
+.decodeText {
+  font-variant-numeric: tabular-nums;
+}
+
+.decodeCursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 3px;
+  background: currentColor;
+  vertical-align: -0.08em;
+  animation: geoCursorBlink 0.56s steps(2, end) infinite;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes geoCursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asciiCell {
+    transition: none;
+  }
+
+  .decodeCursor {
+    animation: none;
+    display: none;
+  }
+}

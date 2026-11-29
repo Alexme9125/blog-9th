@@ -1,0 +1,361 @@
+.card {
+  --card-accent: var(--geo-cobalt);
+  position: relative;
+  background: var(--geo-surface);
+  border: 1px solid var(--geo-hairline);
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cobalt {
+  --card-accent: var(--geo-cobalt);
+}
+
+.vermilion {
+  --card-accent: var(--geo-vermilion);
+}
+
+.ochre {
+  --card-accent: var(--geo-ochre);
+}
+
+/* Resting top corner accent block */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 28px;
+  height: 3px;
+  background: var(--card-accent);
+  z-index: 2;
+}
+
+/* Full-width GPU-composited wipe bar on hover */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 3px;
+  background: var(--card-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 2;
+}
+
+.card:hover {
+  border-color: var(--geo-ink);
+  transform: translateY(-2px);
+}
+
+.card:hover::after {
+  transform: scaleX(1);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.topRule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 22px 12px;
+  border-bottom: 1px solid var(--geo-surface-tint);
+}
+
+.accentBar {
+  display: none;
+}
+
+.plateTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px/1 var(--geo-sans);
+  letter-spacing: 0.06em;
+  color: var(--geo-ink);
+}
+
+.plateTag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--card-accent);
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .plateTag::before {
+  transform: rotate(45deg);
+}
+
+.date {
+  font: 400 12px/1 var(--geo-mono);
+  letter-spacing: 0.08em;
+  color: var(--geo-muted);
+}
+
+.cover {
+  position: relative;
+  height: 236px;
+  margin: 14px 14px 0;
+  background: #dfe5ee;
+  overflow: hidden;
+  border: 1px solid var(--geo-hairline);
+}
+
+.cover img {
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover .cover img {
+  transform: scale(1.03);
+}
+
+.coverStamp {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--geo-void);
+  color: #f2f4f7;
+  font: 500 11px/1 var(--geo-mono);
+  letter-spacing: 0.14em;
+  padding: 7px 11px;
+}
+
+.coverCross {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--card-accent);
+  font: 500 15px/1 var(--geo-mono);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover .coverCross {
+  transform: rotate(90deg);
+}
+
+/* Text-only dossier plate */
+.textDiagram {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 22px 26px 0;
+  min-height: 76px;
+  background-image: radial-gradient(rgba(17, 19, 24, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: right top;
+}
+
+.watermarkNum {
+  font: 600 56px/0.82 var(--geo-display-serif);
+  color: var(--card-accent);
+  opacity: 0.22;
+  letter-spacing: -0.02em;
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .watermarkNum {
+  opacity: 0.38;
+  transform: translateX(3px);
+}
+
+.diagramMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px/1 var(--geo-mono);
+  letter-spacing: 0.14em;
+  color: var(--geo-muted);
+  padding-bottom: 6px;
+}
+
+.cardFlicker {
+  --ascii-hot: var(--card-accent);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--geo-muted);
+}
+
+.diagramMeta i {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--card-accent);
+  transform-origin: right center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .diagramMeta i {
+  transform: scaleX(1.35);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 26px 22px;
+}
+
+.body h3 {
+  font: 500 25px/1.45 var(--geo-serif);
+  color: var(--geo-ink);
+  margin: 0 0 14px;
+  letter-spacing: 0.01em;
+}
+
+.textCard .body {
+  padding: 22px 26px 24px;
+}
+
+.textCard .body h3 {
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.body > p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--geo-muted);
+  margin: 0 0 26px;
+  max-width: 56ch;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--geo-surface-tint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--geo-muted);
+}
+
+.byline strong {
+  font-weight: 500;
+  color: var(--geo-ink);
+}
+
+.sep {
+  opacity: 0.45;
+  font-family: var(--geo-mono);
+}
+
+.arrow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--geo-hairline);
+  display: grid;
+  place-items: center;
+  color: var(--geo-ink);
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-void);
+  transform: translateY(102%);
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.arrow svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover .arrow {
+  border-color: var(--geo-void);
+  color: #ffffff;
+}
+
+.link:hover .arrow::before {
+  transform: translateY(0);
+}
+
+.link:hover .arrow svg {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::after,
+  .plateTag::before,
+  .cover img,
+  .coverCross,
+  .watermarkNum,
+  .diagramMeta i,
+  .arrow,
+  .arrow::before,
+  .arrow svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .topRule {
+    padding: 12px 18px 11px;
+  }
+
+  .cover {
+    height: 204px;
+    margin: 12px 12px 0;
+  }
+
+  .body,
+  .textCard .body {
+    padding: 20px 18px 18px;
+  }
+
+  .body h3 {
+    font-size: 22px;
+  }
+
+  .textCard .body h3 {
+    font-size: 25px;
+  }
+
+  .textDiagram {
+    padding: 18px 18px 0;
+    min-height: 62px;
+  }
+
+  .watermarkNum {
+    font-size: 46px;
+  }
+}

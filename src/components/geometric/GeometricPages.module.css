@@ -1,0 +1,211 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 68vh;
+  background: var(--geo-alabaster);
+  padding-bottom: 84px;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 28px;
+  max-width: 640px;
+  border: 1px solid var(--geo-ink);
+  background: var(--geo-surface);
+  transition:
+    border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.searchForm::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: var(--geo-hairline);
+  pointer-events: none;
+  transition: background-color 0.16s ease;
+}
+
+.searchForm::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.searchForm:focus-within {
+  border-color: var(--geo-cobalt);
+  box-shadow: inset 3px 0 0 0 var(--geo-cobalt);
+}
+
+.searchForm:focus-within::before {
+  background: var(--geo-cobalt);
+  animation: searchCaretBlink 1.05s steps(1, end) infinite;
+}
+
+.searchForm:focus-within::after {
+  transform: scaleX(1);
+}
+
+.searchForm:has(input:focus-visible) {
+  outline: 2px solid var(--geo-cobalt);
+  outline-offset: 3px;
+}
+
+.searchForm > input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--geo-ink);
+  padding: 13px 16px 13px 22px;
+  font-size: 14.5px;
+}
+
+.searchForm > input:focus {
+  outline: none;
+}
+
+.searchForm > button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border: 0;
+  border-left: 1px solid var(--geo-ink);
+  background: var(--geo-void);
+  color: #ffffff;
+  padding: 0 22px;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/1 var(--geo-sans);
+  letter-spacing: 0.06em;
+  transition:
+    border-color 0.18s ease,
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.searchForm > button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-cobalt);
+  transform: translateX(-101%);
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 0;
+}
+
+.searchForm > button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.searchForm > button:hover,
+.searchForm > button:focus-visible {
+  border-left-color: var(--geo-cobalt);
+}
+
+.searchForm > button:hover::before,
+.searchForm > button:focus-visible::before {
+  transform: translateX(0);
+}
+
+.searchForm > button:active {
+  transform: translateY(1px);
+}
+
+@keyframes searchCaretBlink {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  53%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.countBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--geo-hairline);
+  font: 500 12.5px/1.4 var(--geo-mono);
+  letter-spacing: 0.08em;
+  color: var(--geo-muted);
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.demoNotice {
+  margin-top: 32px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--geo-ochre);
+  background: var(--geo-surface);
+  border-top: 1px solid var(--geo-hairline);
+  border-right: 1px solid var(--geo-hairline);
+  border-bottom: 1px solid var(--geo-hairline);
+  font-size: 13px;
+  color: var(--geo-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchForm,
+  .searchForm::before,
+  .searchForm::after,
+  .searchForm > button,
+  .searchForm > button::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .searchForm > button:active {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .postGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-bottom: 52px;
+  }
+
+  .searchForm > button {
+    padding: 0 16px;
+  }
+}

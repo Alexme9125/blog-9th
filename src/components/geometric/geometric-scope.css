@@ -1,0 +1,586 @@
+/*
+ * Scoped design tokens and shared element rules for the `geometric` edition.
+ * Every rule is strictly scoped under [data-site-edition="geometric"] so that
+ * /admin, `classic`, and `anniversary-9` remain completely unaffected.
+ */
+
+[data-site-edition="geometric"] {
+  --geo-void: #07080b;
+  --geo-void-elevated: #0e1118;
+  --geo-void-line: rgba(242, 244, 247, 0.16);
+  --geo-void-line-soft: rgba(242, 244, 247, 0.08);
+  --geo-alabaster: #f2f4f7;
+  --geo-surface: #ffffff;
+  --geo-surface-tint: #e8ecf2;
+  --geo-ink: #111318;
+  --geo-muted: #505866;
+  --geo-hairline: #c7cfd9;
+  --geo-hairline-strong: #111318;
+  --geo-cobalt: #1644b8;
+  --geo-cobalt-deep: #0f2f82;
+  --geo-vermilion: #d62b22;
+  --geo-coral: #e16562;
+  --geo-ochre: #ba8c4f;
+  --geo-ochre-light: #cfa56a;
+  --geo-ivory: #f7f3e7;
+  --geo-gold: #e6ca7a;
+
+  --geo-display-serif:
+    "Cormorant Garamond", "Darwin Editorial Serif", "Songti SC", "STSong", serif;
+  --geo-serif:
+    "Darwin Editorial Serif", "Cormorant Garamond", "Songti SC", "STSong", serif;
+  --geo-sans:
+    "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --geo-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Map shared global variables for nested rich-text, buttons, fields, forms */
+  --paper: var(--geo-alabaster);
+  --paper-light: var(--geo-surface);
+  --cool: var(--geo-surface-tint);
+  --ink: var(--geo-ink);
+  --muted: var(--geo-muted);
+  --text-secondary: var(--geo-muted);
+  --line: var(--geo-hairline);
+  --blue: var(--geo-cobalt);
+  --mist: #5c6c84;
+  --ice: #9fb2cc;
+  --deep: var(--geo-cobalt-deep);
+  --serif: var(--geo-serif);
+  --sans: var(--geo-sans);
+  --mono: var(--geo-mono);
+  --radius: 0px;
+  --shadow: none;
+
+  background: var(--geo-alabaster);
+  color: var(--geo-ink);
+  font-family: var(--geo-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-site-edition="geometric"] > main {
+  flex: 1 0 auto;
+}
+
+[data-site-edition="geometric"] ::selection {
+  background: var(--geo-cobalt);
+  color: #ffffff;
+}
+
+[data-site-edition="geometric"] button:focus-visible,
+[data-site-edition="geometric"] a:focus-visible,
+[data-site-edition="geometric"] input:focus-visible,
+[data-site-edition="geometric"] textarea:focus-visible,
+[data-site-edition="geometric"] select:focus-visible,
+[data-site-edition="geometric"] summary:focus-visible {
+  outline: 2px solid var(--geo-cobalt);
+  outline-offset: 3px;
+}
+
+[data-site-edition="geometric"] button,
+[data-site-edition="geometric"] input,
+[data-site-edition="geometric"] textarea,
+[data-site-edition="geometric"] select {
+  border-radius: 0;
+}
+
+[data-site-edition="geometric"] .container {
+  width: min(1280px, calc(100% - 88px));
+}
+
+[data-site-edition="geometric"] .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1.3 var(--geo-mono);
+  letter-spacing: 0.14em;
+  color: var(--geo-surface);
+  background: var(--geo-void);
+  padding: 5px 12px 5px 10px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+[data-site-edition="geometric"] .eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--geo-vermilion);
+  flex-shrink: 0;
+}
+
+[data-site-edition="geometric"] .text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/1.4 var(--geo-sans);
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--geo-ink);
+  padding-bottom: 4px;
+  transition:
+    color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site-edition="geometric"] .text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.26s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .text-link svg {
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .text-link:hover,
+[data-site-edition="geometric"] .text-link:focus-visible {
+  opacity: 1;
+  color: var(--geo-cobalt);
+  border-color: transparent;
+}
+
+[data-site-edition="geometric"] .text-link:hover::after,
+[data-site-edition="geometric"] .text-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+[data-site-edition="geometric"] .text-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+[data-site-edition="geometric"] .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid var(--geo-void);
+  background: var(--geo-void);
+  color: var(--geo-surface);
+  font: 500 13px/1 var(--geo-sans);
+  letter-spacing: 0.06em;
+  padding: 12px 22px;
+  min-height: 44px;
+  transition:
+    border-color 0.22s cubic-bezier(0.76, 0, 0.24, 1),
+    color 0.22s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site-edition="geometric"] .button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-cobalt);
+  transform: scaleX(0);
+  transform-origin: right center;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .button > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-site-edition="geometric"] .button svg {
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .button:hover:not(:disabled),
+[data-site-edition="geometric"] .button:focus-visible:not(:disabled) {
+  border-color: var(--geo-cobalt);
+  color: #ffffff;
+}
+
+[data-site-edition="geometric"] .button:hover:not(:disabled)::before,
+[data-site-edition="geometric"] .button:focus-visible:not(:disabled)::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+[data-site-edition="geometric"] .button:hover:not(:disabled) svg {
+  transform: translate(2px, -2px);
+}
+
+[data-site-edition="geometric"] .button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+[data-site-edition="geometric"] .button:disabled::before {
+  transform: scaleX(0);
+}
+
+[data-site-edition="geometric"] .button.secondary {
+  background: var(--geo-surface);
+  color: var(--geo-ink);
+  border: 1px solid var(--geo-ink);
+}
+
+[data-site-edition="geometric"] .button.secondary::before {
+  background: var(--geo-vermilion);
+}
+
+[data-site-edition="geometric"] .button.secondary:hover:not(:disabled),
+[data-site-edition="geometric"] .button.secondary:focus-visible:not(:disabled) {
+  border-color: var(--geo-vermilion);
+  color: #ffffff;
+}
+
+[data-site-edition="geometric"] .button.danger::before {
+  background: var(--geo-vermilion);
+}
+
+[data-site-edition="geometric"] .field {
+  position: relative;
+}
+
+[data-site-edition="geometric"] .field label,
+[data-site-edition="geometric"] .field > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1.4 var(--geo-mono);
+  letter-spacing: 0.08em;
+  color: var(--geo-ink);
+  transition:
+    color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .field label::after,
+[data-site-edition="geometric"] .field > span::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  background: var(--geo-cobalt);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transform-origin: bottom center;
+  transition:
+    opacity 0.14s ease,
+    transform 0.18s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .field:focus-within label,
+[data-site-edition="geometric"] .field:focus-within > span {
+  color: var(--geo-cobalt);
+  transform: translateX(3px);
+}
+
+[data-site-edition="geometric"] .field:focus-within label::after,
+[data-site-edition="geometric"] .field:focus-within > span::after {
+  opacity: 1;
+  transform: scaleY(1);
+  animation: geoTerminalCaret 0.9s steps(2, jump-none) infinite;
+}
+
+[data-site-edition="geometric"] input,
+[data-site-edition="geometric"] textarea {
+  caret-color: var(--geo-cobalt);
+}
+
+[data-site-edition="geometric"] input[type="checkbox"],
+[data-site-edition="geometric"] input[type="radio"] {
+  accent-color: var(--geo-cobalt);
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site-edition="geometric"] input[type="checkbox"]:active,
+[data-site-edition="geometric"] input[type="radio"]:active {
+  transform: scale(0.9);
+}
+
+[data-site-edition="geometric"] .field input,
+[data-site-edition="geometric"] .field select,
+[data-site-edition="geometric"] .field textarea {
+  border-radius: 0;
+  background-color: var(--geo-surface);
+  background-image: linear-gradient(var(--geo-cobalt), var(--geo-cobalt));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  border: 1px solid var(--geo-hairline);
+  color: var(--geo-ink);
+  padding: 12px 14px;
+  box-shadow: inset 0 0 0 0 var(--geo-cobalt);
+  transition:
+    border-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-size 0.26s cubic-bezier(0.76, 0, 0.24, 1),
+    background-color 0.18s ease,
+    box-shadow 0.22s cubic-bezier(0.76, 0, 0.24, 1),
+    padding-left 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .field input:hover:not(:focus):not(:disabled),
+[data-site-edition="geometric"] .field select:hover:not(:focus):not(:disabled),
+[data-site-edition="geometric"] .field textarea:hover:not(:focus):not(:disabled) {
+  border-color: var(--geo-ink);
+}
+
+[data-site-edition="geometric"] .field input:focus,
+[data-site-edition="geometric"] .field select:focus,
+[data-site-edition="geometric"] .field textarea:focus {
+  border-color: var(--geo-cobalt);
+  background-color: #fbfcfe;
+  background-size: 100% 2px;
+  box-shadow: inset 3px 0 0 0 var(--geo-cobalt);
+  padding-left: 17px;
+}
+
+@keyframes geoTerminalCaret {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+[data-site-edition="geometric"] .field small {
+  color: var(--geo-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+[data-site-edition="geometric"] .form-error {
+  color: #b41e18;
+  border-left: 2px solid var(--geo-vermilion);
+  padding: 6px 12px;
+  background: rgba(214, 43, 34, 0.06);
+}
+
+[data-site-edition="geometric"] .form-success {
+  color: #165947;
+  border-left: 2px solid #165947;
+  padding: 6px 12px;
+  background: rgba(22, 89, 71, 0.06);
+}
+
+[data-site-edition="geometric"] .empty-state {
+  padding: 68px 28px;
+  border: 1px solid var(--geo-hairline);
+  border-top: 2px solid var(--geo-void);
+  background: var(--geo-surface);
+  position: relative;
+}
+
+[data-site-edition="geometric"] .empty-state h3 {
+  font: 500 26px/1.5 var(--geo-serif);
+  color: var(--geo-ink);
+  margin-bottom: 10px;
+}
+
+[data-site-edition="geometric"] .pagination {
+  gap: 0;
+  margin-top: 48px;
+}
+
+[data-site-edition="geometric"] .pagination a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid var(--geo-hairline);
+  margin-left: -1px;
+  min-width: 44px;
+  height: 44px;
+  background: var(--geo-surface);
+  font: 500 13px/1 var(--geo-mono);
+  transition:
+    color 0.2s cubic-bezier(0.76, 0, 0.24, 1),
+    border-color 0.2s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-site-edition="geometric"] .pagination a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--geo-cobalt);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-site-edition="geometric"] .pagination a:hover,
+[data-site-edition="geometric"] .pagination a:focus-visible {
+  border-color: var(--geo-cobalt);
+  color: #ffffff;
+  z-index: 2;
+}
+
+[data-site-edition="geometric"] .pagination a:hover::before,
+[data-site-edition="geometric"] .pagination a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+[data-site-edition="geometric"] .pagination a:active {
+  transform: scale(0.93);
+  border-color: var(--geo-vermilion);
+}
+
+[data-site-edition="geometric"] .pagination a:active::before {
+  background: var(--geo-vermilion);
+  transform: scaleY(1);
+}
+
+[data-site-edition="geometric"] .pagination a[aria-current] {
+  background: var(--geo-void);
+  border-color: var(--geo-void);
+  color: #ffffff;
+  z-index: 3;
+}
+
+[data-site-edition="geometric"] .pagination a[aria-current]::before {
+  display: none;
+}
+
+[data-site-edition="geometric"] .pagination a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--geo-vermilion);
+}
+
+/* Reading prose refinement */
+[data-site-edition="geometric"] .prose {
+  font-size: 16.5px;
+  line-height: 1.95;
+  color: #1c2029;
+}
+
+[data-site-edition="geometric"] .prose h2 {
+  font: 500 28px/1.45 var(--geo-serif);
+  color: var(--geo-ink);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--geo-hairline);
+  margin: 2.4em 0 0.95em;
+}
+
+[data-site-edition="geometric"] .prose h3 {
+  font: 500 22px/1.5 var(--geo-serif);
+  color: var(--geo-ink);
+  margin: 1.9em 0 0.75em;
+}
+
+[data-site-edition="geometric"] .prose a {
+  color: var(--geo-cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+[data-site-edition="geometric"] .prose blockquote {
+  margin: 34px 0;
+  padding: 20px 26px;
+  border-left: 3px solid var(--geo-vermilion);
+  background: var(--geo-alabaster);
+  font-family: var(--geo-serif);
+  font-size: 20px;
+  color: var(--geo-ink);
+}
+
+[data-site-edition="geometric"] .prose pre {
+  border-radius: 0;
+  border: 1px solid var(--geo-hairline);
+  border-top: 2px solid var(--geo-void);
+  background: #eceff4;
+  font: 13px/1.8 var(--geo-mono);
+  padding: 22px 24px;
+}
+
+[data-site-edition="geometric"] .prose :not(pre) > code {
+  border-radius: 0;
+  background: #e6ebf2;
+  color: var(--geo-cobalt-deep);
+  font: 13.5px var(--geo-mono);
+  padding: 2px 6px;
+}
+
+[data-site-edition="geometric"] .prose figure img {
+  border-radius: 0;
+  border: 1px solid var(--geo-hairline);
+}
+
+[data-site-edition="geometric"] .prose th {
+  background: #e8ecf2;
+  font-family: var(--geo-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+[data-site-edition="geometric"] .prose th,
+[data-site-edition="geometric"] .prose td {
+  border-color: var(--geo-hairline);
+}
+
+@media (max-width: 900px) {
+  [data-site-edition="geometric"] .container {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (max-width: 600px) {
+  [data-site-edition="geometric"] .container {
+    width: calc(100% - 36px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-edition="geometric"] .text-link,
+  [data-site-edition="geometric"] .text-link::after,
+  [data-site-edition="geometric"] .text-link svg,
+  [data-site-edition="geometric"] .button,
+  [data-site-edition="geometric"] .button::before,
+  [data-site-edition="geometric"] .button svg,
+  [data-site-edition="geometric"] .field label,
+  [data-site-edition="geometric"] .field > span,
+  [data-site-edition="geometric"] .field label::after,
+  [data-site-edition="geometric"] .field > span::after,
+  [data-site-edition="geometric"] .field input,
+  [data-site-edition="geometric"] .field select,
+  [data-site-edition="geometric"] .field textarea,
+  [data-site-edition="geometric"] input[type="checkbox"],
+  [data-site-edition="geometric"] input[type="radio"],
+  [data-site-edition="geometric"] .pagination a,
+  [data-site-edition="geometric"] .pagination a::before {
+    animation: none;
+    transition: none;
+  }
+
+  [data-site-edition="geometric"] .text-link:hover svg,
+  [data-site-edition="geometric"] .button:hover:not(:disabled) svg,
+  [data-site-edition="geometric"] .button:active:not(:disabled),
+  [data-site-edition="geometric"] .field:focus-within label,
+  [data-site-edition="geometric"] .field:focus-within > span,
+  [data-site-edition="geometric"] input[type="checkbox"]:active,
+  [data-site-edition="geometric"] input[type="radio"]:active,
+  [data-site-edition="geometric"] .pagination a:active {
+    transform: none;
+  }
+
+  [data-site-edition="geometric"] .field:focus-within label::after,
+  [data-site-edition="geometric"] .field:focus-within > span::after {
+    opacity: 1;
+    transform: none;
+  }
+}

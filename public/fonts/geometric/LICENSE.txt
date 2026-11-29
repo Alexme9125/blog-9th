@@ -1,0 +1,7 @@
+Self-hosted fonts in this directory are licensed under the SIL Open Font License, Version 1.1:
+
+- Cormorant Garamond — Copyright (c) 2015-2023 Christian Thalmann (Catharsis Fonts)
+- Space Grotesk — Copyright (c) 2020 The Space Grotesk Project Authors (Florian Karsten)
+- IBM Plex Mono — Copyright (c) 2017 IBM Corp.
+
+All fonts are served locally from /fonts/geometric/ with no external font requests at runtime.
