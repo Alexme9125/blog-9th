@@ -277,3 +277,7 @@ with database records and a real media file. The complete evidence, including
 the retained-media rollback case, is in
 [storage-validation.md](docs/qa/storage-validation.md). The Dockerfile uses
 fixed patch tags for base images; it does not pin image digests.
+
+## License
+
+[GNU GPL v3 only (GPL-3.0-only)](LICENSE). Separately licensed assets retain their own terms.
